@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destinations | The Affluent Traveler</title>
+  <meta name="description" content="Explore the world's most exclusive destinations: the Maldives, Europe and Africa. Luxury guides from The Affluent Traveler.">
+  <link rel="canonical" href="https://theaffluenttraveler.online/destinations.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0b1d3a;
+      --navy-deep: #07142a;
+      --gold: #c9a24b;
+      --gold-light: #e2c47e;
+      --ink: #1e2633;
+      --muted: #5f6b7d;
+      --line: #e8e3d6;
+      --paper: #ffffff;
+      --cream: #faf7f0;
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Lato", "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    header { background: var(--navy); border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 100; }
+    .nav { max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .logo { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; color: #fff; letter-spacing: 0.04em; }
+    .logo span { color: var(--gold); }
+    nav ul { list-style: none; display: flex; gap: 32px; flex-wrap: wrap; }
+    nav a { color: #f1ede2; font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase; padding-bottom: 4px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+    nav a:hover { color: var(--gold-light); border-bottom-color: var(--gold); }
+
+    /* Hero */
+    .page-hero {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(201,162,75,.18), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(201,162,75,.10), transparent 40%),
+        linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, #14305c 100%);
+      color: #fff; text-align: center; padding: 100px 24px 90px;
+    }
+    .page-hero .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 0.35em; font-size: 0.78rem; margin-bottom: 18px; }
+    .page-hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.12; }
+    .page-hero .rule { width: 70px; height: 2px; background: var(--gold); margin: 24px auto 20px; }
+    .page-hero p { max-width: 600px; margin: 0 auto; color: #cfd6e4; font-weight: 300; font-size: 1.1rem; }
+
+    /* Destination cards */
+    main { padding: 90px 24px 100px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-head { text-align: center; margin-bottom: 56px; }
+    .section-head .kicker { color: var(--gold); text-transform: uppercase; letter-spacing: 0.3em; font-size: 0.75rem; margin-bottom: 10px; }
+    .section-head h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.9rem); color: var(--navy); font-weight: 600; }
+    .section-head .rule { width: 60px; height: 2px; background: var(--gold); margin: 18px auto 0; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .card { background: var(--paper); border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(11,29,58,.12); }
+    .card-img { height: 300px; position: relative; border-bottom: 3px solid var(--gold); }
+    .img-maldives { background: linear-gradient(160deg, #0e6f8c 0%, #43b6c4 55%, #e8d9b0 100%); }
+    .img-europe   { background: linear-gradient(160deg, #0b1d3a 0%, #2c4a7a 60%, #8fa7cc 100%); }
+    .img-africa   { background: linear-gradient(160deg, #5a3a1a 0%, #b5782f 55%, #e9b96b 100%); }
+    .tag { position: absolute; top: 16px; left: 16px; background: var(--navy); color: var(--gold-light); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 6px 12px; }
+    .card-body { padding: 32px 28px 34px; display: flex; flex-direction: column; flex: 1; }
+    .card h3 { font-family: var(--serif); font-size: 2rem; line-height: 1.15; color: var(--navy); margin-bottom: 12px; }
+    .card h3::after { content: ""; display: block; width: 44px; height: 2px; background: var(--gold); margin-top: 12px; }
+    .card p { color: var(--muted); font-size: 1rem; margin-bottom: 26px; flex: 1; }
+    .btn { align-self: flex-start; display: inline-block; padding: 13px 34px; background: var(--gold); color: var(--navy-deep); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; border: 1px solid var(--gold); transition: background .25s, color .25s, border-color .25s; }
+    .btn:hover { background: var(--navy); color: var(--gold-light); border-color: var(--navy); }
+
+    @media (max-width: 960px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      nav ul { gap: 18px; }
+      .nav { justify-content: center; }
+      .page-hero { padding: 70px 20px 60px; }
+      main { padding: 60px 20px 70px; }
+      .card-img { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">The <span>Affluent</span> Traveler</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="blog/maldives-villas.html">Maldives</a></li>
+          <li><a href="blog/private-jet-europe.html">Europe</a></li>
+          <li><a href="blog/africa-safari-lodges.html">Africa</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <p class="eyebrow">Destinations</p>
+    <h1>Where Will You Go Next?</h1>
+    <div class="rule"></div>
+    <p>Handpicked destinations, exceptional stays and seamless journeys for the discerning global traveler.</p>
+  </div>
+
+  <main>
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Explore the World</p>
+        <h2>Our Featured Destinations</h2>
+        <div class="rule"></div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-img img-maldives"><span class="tag">Indian Ocean</span></div>
+          <div class="card-body">
+            <h3>The Maldives</h3>
+            <p>Discover the finest overwater villas, complete with private pools, dedicated butlers and endless turquoise lagoons.</p>
+            <a href="blog/maldives-villas.html" class="btn">Read More</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img img-europe"><span class="tag">Europe</span></div>
+          <div class="card-body">
+            <h3>European Escapes</h3>
+            <p>Travel the continent on your own schedule with our guide to private jet charters, routes and prices.</p>
+            <a href="blog/private-jet-europe.html" class="btn">Read More</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img img-africa"><span class="tag">Africa</span></div>
+          <div class="card-body">
+            <h3>African Safaris</h3>
